@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Your Lab | CLIMATE SOLUTIONS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color-scheme: dark;
+      --bg: #020617;
+      --bg-alt: #020617;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --accent: #60a5fa;
+      --border-subtle: rgba(148, 163, 184, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      scroll-behavior: smooth;
+      background: radial-gradient(circle at top left, #0b1120, #020617 55%);
+      color: var(--text-main);
+    }
+
+    body {
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* Layout containers */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(2, 6, 23, 0.95), rgba(2, 6, 23, 0.8));
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 0.85rem 0;
+    }
+
+    .nav-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .lab-name {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    .lab-affiliation {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #d4d4d8;
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+      border-color: rgba(148, 163, 184, 0.8);
+    }
+
+    .nav-toggle {
+      display: none;
+      font-size: 1.1rem;
+      background: none;
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    /* Hero */
+    main {
+      padding-bottom: 4rem;
+    }
+
+    .hero {
+      padding: 3.5rem 0 3rem;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      font-size: 0.85rem;
+      letter-spacing: 0.27em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.75rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      max-width: 32rem;
+      color: #e5e7eb;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-body {
+      font-size: 0.98rem;
+      max-width: 34rem;
+      color: #cbd5f5;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.7rem 1.4rem;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #020617;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #e5e7eb;
+    }
+
+    .btn:hover {
+      filter: brightness(1.07);
+      box-shadow: 0 14px 35px rgba(37, 99, 235, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .hero-right {
+      border-radius: 1.25rem;
+      border: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.25), rgba(15, 23, 42, 0.95));
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .hero-portrait {
+      width: 3.25rem;
+      height: 3.25rem;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 15%, #bfdbfe, #1e3a8a);
+      border: 2px solid rgba(191, 219, 254, 0.7);
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-name {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .hero-role {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .hero-right p {
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      border-radius: 999px;
+      padding: 0.2rem 0.55rem;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: #cbd5e1;
+    }
+
+    /* Sections */
+    section {
+      padding: 2.75rem 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    section:first-of-type {
+      border-top: none;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      margin-bottom: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .section-heading {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-text {
+      font-size: 0.96rem;
+      max-width: 46rem;
+      color: #d1d5db;
+    }
+
+    /* Team / Research / Teaching simple placeholders */
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 2.5fr) minmax(0, 2fr);
+      gap: 2.5rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      border: 1px solid rgba(148, 163, 184, 0.65);
+      color: #e5e7eb;
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    /* Publications */
+    .pubs-wrapper {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 2fr);
+      gap: 2.5rem;
+      align-items: flex-start;
+    }
+
+    .pubs-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      font-size: 0.9rem;
+    }
+
+    .pub-item strong {
+      display: block;
+      margin-bottom: 0.1rem;
+    }
+
+    .pub-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .pub-link {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+
+    .pub-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 2fr);
+      gap: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .contact-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-link {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+
+    .contact-link:hover {
+      text-decoration: underline;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .social-pill {
+      font-size: 0.86rem;
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      text-decoration: none;
+      color: #e5e7eb;
+    }
+
+    .social-pill:hover {
+      border-color: var(--accent);
+      color: #bfdbfe;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 1.5rem 0 2rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero,
+      .two-col,
+      .pubs-wrapper,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        background: rgba(2, 6, 23, 0.98);
+        padding: 0.75rem 1.25rem 1rem;
+        border-bottom: 1px solid var(--border-subtle);
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <div class="nav-left">
+        <!-- CHANGE: lab short name + affiliation -->
+        <div class="lab-name">YOUR LAB NAME</div>
+        <div class="lab-affiliation">Your Department · Your University</div>
+      </div>
+
+      <button class="nav-toggle" id="navToggle">
+        Menu
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#team">Our Team</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#teaching">Teaching &amp; Outreach</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div>
+        <div class="hero-kicker">ELECTROCHEMICAL</div>
+        <h1 class="hero-title">CLIMATE SOLUTIONS</h1>
+        <!-- CHANGE: your subtitle + body -->
+        <p class="hero-subtitle">
+          We design electrochemical systems to enable cleaner chemical manufacturing and address environmental challenges.
+        </p>
+        <p class="hero-body">
+          Our group integrates transport phenomena, catalysis, and materials engineering to build next-generation platforms
+          for sustainable energy conversion, carbon management, and pollution remediation.
+        </p>
+        <p class="hero-meta">
+          <!-- e.g., “Launching Fall 2026 at NYU Tandon” -->
+          Lab launching in <strong>[Year]</strong> at <strong>[Institution]</strong>.
+        </p>
+        <div class="hero-buttons">
+          <a href="#about-pi" class="btn">Learn more about me →</a>
+          <a href="#contact" class="btn btn-outline">Connect about joining our team</a>
+        </div>
+      </div>
+
+      <aside class="hero-right">
+        <!-- CHANGE: PI info -->
+        <div>
+          <div class="hero-portrait"></div>
+          <div class="hero-name">Your Name, Ph.D.</div>
+          <div class="hero-role">Principal Investigator</div>
+        </div>
+        <p id="about-pi">
+          I am an engineer and scientist interested in leveraging electrochemistry to decarbonize industry and
+          expand access to clean chemical technologies.
+        </p>
+        <div class="hero-tags">
+          <span class="tag">Electrocatalysis</span>
+          <span class="tag">Carbon Utilization</span>
+          <span class="tag">Sustainable Manufacturing</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Our Team -->
+    <section id="team">
+      <div class="section-title">Our Team</div>
+      <div class="two-col">
+        <div>
+          <h2 class="section-heading">People</h2>
+          <p class="section-text">
+            We are a collaborative group of engineers and scientists working across electrochemistry, transport, and
+            materials science. As the lab grows, we will welcome graduate students, postdocs, and undergraduate researchers.
+          </p>
+        </div>
+        <div>
+          <p class="section-text">
+            Add short bios here (e.g. current members, open positions, how to join, expectations, etc.).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research -->
+    <section id="research">
+      <div class="section-title">Research</div>
+      <div class="two-col">
+        <div>
+          <h2 class="section-heading">Engineering electrochemical platforms</h2>
+          <p class="section-text">
+            Our research focuses on understanding and controlling coupled transport and reaction in electrochemical systems
+            for climate-relevant transformations.
+          </p>
+          <div class="pill-row">
+            <!-- CHANGE: your themes -->
+            <span class="pill">CO₂ conversion</span>
+            <span class="pill">Nitrogen cycling</span>
+            <span class="pill">Wastewater remediation</span>
+            <span class="pill">Reactive interfaces</span>
+          </div>
+        </div>
+        <div>
+          <p class="section-text">
+            Use this area for a short overview of 2–3 flagship projects in the lab, ideally with one sentence each and links
+            to relevant publications, preprints, or opportunities to collaborate.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publications -->
+    <section id="publications">
+      <div class="section-title">Selected Publications</div>
+      <div class="pubs-wrapper">
+        <div>
+          <h2 class="section-heading">Highlighted work</h2>
+          <p class="section-text">
+            A curated list of recent publications. Replace these with your own papers and links.
+          </p>
+        </div>
+        <ul class="pubs-list">
+          <!-- CHANGE: each item to your papers -->
+          <li class="pub-item">
+            <strong>
+              Efficient electrochemical upgrading of CO₂ to multicarbon products.
+            </strong>
+            <div class="pub-meta">
+              Author A, Author B, <em>Your Name</em> · Joule (2023)
+            </div>
+            <a href="#" class="pub-link">View article</a>
+          </li>
+          <li class="pub-item">
+            <strong>
+              Designing catalysts for sustainable nitrogen reduction.
+            </strong>
+            <div class="pub-meta">
+              Your Name, Author C · Nature Energy (2021)
+            </div>
+            <a href="#" class="pub-link">View article</a>
+          </li>
+          <li class="pub-item">
+            <strong>
+              Coupled transport and reaction in porous electrochemical reactors.
+            </strong>
+            <div class="pub-meta">
+              Author D, Your Name · ACS Journal (2022)
+            </div>
+            <a href="#" class="pub-link">View article</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Teaching & Outreach -->
+    <section id="teaching">
+      <div class="section-title">Teaching &amp; Outreach</div>
+      <div class="two-col">
+        <div>
+          <h2 class="section-heading">Teaching</h2>
+          <p class="section-text">
+            Briefly describe your planned or current courses (e.g., Electrochemical Engineering, Transport in Energy Systems),
+            and your approach to mentoring and inclusive teaching.
+          </p>
+        </div>
+        <div>
+          <h2 class="section-heading">Outreach</h2>
+          <p class="section-text">
+            Use this space for outreach activities, community engagement, K-12 programs, or initiatives to broaden
+            participation in STEM.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-title">Contact</div>
+      <div class="contact-grid">
+        <div>
+          <div class="contact-label">Mailing</div>
+          <!-- CHANGE: your address -->
+          <div>
+            Your Building Name<br />
+            Street Address Line 1<br />
+            City, State, ZIP
+          </div>
+
+          <div style="margin-top: 1rem;">
+            <div class="contact-label">Email</div>
+            <!-- CHANGE: your email -->
+            <a href="mailto:youremail@university.edu" class="contact-link">
+              youremail@university.edu
+            </a>
+          </div>
+
+          <div style="margin-top: 1rem;">
+            <div class="contact-label">CV</div>
+            <!-- OPTIONAL: link to CV -->
+            <a href="#" class="contact-link">View curriculum vitae</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="contact-label">Connect</div>
+          <p>
+            Prospective students and collaborators are encouraged to reach out by email with a brief description of
+            interests and a CV.
+          </p>
+          <div class="social-row">
+            <!-- CHANGE: your socials -->
+            <a href="#" class="social-pill">Twitter / X</a>
+            <a href="#" class="social-pill">LinkedIn</a>
+            <a href="#" class="social-pill">Google Scholar</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Your Lab Name · Your University
+  </footer>
+
+  <script>
+    // mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    navToggle?.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // close menu when clicking a link on mobile
+    navLinks?.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
